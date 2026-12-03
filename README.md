@@ -13,7 +13,7 @@ API and structure are subject to change.
 
 You can use it by cloning the repository:
 ```bash
-git clone https://github.com/ice_void/lexicore.git
+git clone https://github.com/icevoidfox/lexicore.git
 ```
 
 
@@ -24,7 +24,7 @@ that parses structured text into a token-based IR for flexible rendering and tra
 ---
 
 ### Why it exists
-LexiCore was created to provide a infrastructure for working with human-readable, DSL-like text systems.
+LexiCore was created to provide an infrastructure for working with human-readable, DSL-like text systems.
 
 In many real-world systems, text formatting is fragmented across multiple incompatible approaches:
 - template placeholders (e.g. `{0}`, `{name}`)
@@ -157,48 +157,30 @@ engine.Render(text, HtmlRenderer);
 - Low-level parsing utilities for structured text processing
 
 
-## Overview
+## How it works
 LexiCore follows a text processing pipeline:
-- **Lexing** — transforms raw input into a stream of tokens
-- **Parsing & IR building** — builds an intermediate representation from tokens
-- **Caching** — compiled structures can be reused to avoid repeated processing
-- **Rendering** — transforms IR into a target format (e.g. ANSI, HTML)
+1. **Lexing**. Transforms raw input into a stream of tokens.
+2. **Parsing & IR building**. Builds an intermediate representation from tokens.
+3. **Caching**. Compiled structures can be reused to avoid repeated processing.
+4. **Rendering**. Transforms IR into a target format (e.g. ANSI, HTML).
 
 ### Design Principles
 
-- **Presets** — reusable style macros that expand into structured tokens
-- **Composable styles** — styles are layered and follow stack semantics
-- **Implicit closing** — styles are implicitly closed at the end of input
-- **Partial closing** — individual properties, values, or presets can be closed independently
+- **Presets**. Reusable style macros that expand into structured tokens.
+- **Composable styles**. Styles are layered and follow stack semantics.
+- **Implicit closing**. Styles are implicitly closed at the end of input.
+- **Partial closing**. Individual properties, values, or presets can be closed independently.
 
-## Roadmap
 
-### Phase 1 — Foundation
-- Complete test coverage for existing functionality
-- Finalize lexer behavior and template processing
-- Stabilize diagnostics and error handling
-
-### Phase 2 — Styles & Parsing
-- Implement full style system
-- Introduce parsing with partial compilation into a mixed IR/syntax stream
-
-### Phase 3 — Engine & Caching
-- Implement rendering engine (core processing layer)
-- Add caching for compiled structures
-- Introduce centralized configuration system
-
-### Phase 4 — Rendering
-- Implement standard renderers (ANSI, HTML, BBCode, Markdown, etc.)
-- Optimize rendering pipeline
-- Explore partial caching within renderers
-
-### Phase 5 — Public API
-- Design and stabilize external API
-- Enable integration with third-party applications
-
-### Future considerations
-- Source generators for compile-time optimizations
-- Advanced performance improvements (e.g. pointer-based processing)
+## TODO
+*The main goal is to complete the core pipeline, at least for template processing, so the functionality can be expanded later instead of getting bogged down in the first phase. For this reason, writing the second lexer and skippers is a lower priority for now.*
+- [ ] Finish unit tests and benchmarks for the template lexer.
+- [ ] Implement core engine and IR caching.
+- [ ] Built-in renderers (ANSI, HTML, Markdown).
+- [ ] Add style lexer and stack-based style resolution.
+- [ ] Stabilize public API and publish NuGet package.
+- [ ] Source generators for compile-time optimizations (*optional*).
+- [ ] Advanced performance improvements (*e.g., pointer-based processing; optional*).
 
 
 Author Note
